@@ -1,0 +1,25 @@
+# Task 1: Login
+$ curl -X POST http://localhost:3000/auth/login -H "Content-Type: application/json" -d '{"email":"test@example.com","password":"password123"}'
+{"message":"OTP sent","loginSessionId":"fe6oe9"}
+
+# Task 2: Verify OTP
+# (OTP 245023 extracted from server logs)
+$ curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp -H "Content-Type: application/json" -d '{"loginSessionId":"fe6oe9","otp":"245023"}'
+{"message":"OTP verified","sessionId":"fe6oe9"}
+
+# Task 3: Get Token
+$ curl -b cookies.txt -X POST http://localhost:3000/auth/token
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3RAZXhhbXBsZS5jb20iLCJzZXNzaW9uSWQiOiJmZTZvZTkiLCJpYXQiOjE3NzEwMDY3NTQsImV4cCI6MTc3MTAwNzY1NH0.-rXTnJWxG8CcDs2BLAZsq8_0yCt5bOdoWcps-jCK93o","expires_in":900}
+
+# Task 4: Access Protected Route
+$ curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3RAZXhhbXBsZS5jb20iLCJzZXNzaW9uSWQiOiJmZTZvZTkiLCJpYXQiOjE3NzEwMDY3NTQsImV4cCI6MTc3MTAwNzY1NH0.-rXTnJWxG8CcDs2BLAZsq8_0yCt5bOdoWcps-jCK93o" http://localhost:3000/protected
+{
+  "message": "Access granted",
+  "user": {
+    "email": "test@example.com",
+    "sessionId": "fe6oe9",
+    "iat": 1771006754,
+    "exp": 1771007654
+  },
+  "success_flag": "FLAG-dGVzdEBleGFtcGxlLmNvbV9DT01QTEVURURfQVNTSUdOTUVOVA=="
+}

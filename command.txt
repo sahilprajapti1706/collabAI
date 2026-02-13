@@ -1,0 +1,25 @@
+# Task 1: Login
+curl -X POST http://localhost:3000/auth/login -H "Content-Type: application/json" -d '{"email":"test@example.com","password":"password123"}'
+
+# Task 2: Verify OTP
+# (Replace SID and OTP with values from logs)
+curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp -H "Content-Type: application/json" -d '{"loginSessionId":"SID","otp":"OTP"}'
+
+# Task 3: Get Token
+curl -b cookies.txt -X POST http://localhost:3000/auth/token
+
+# Task 4: Access Protected Route
+# (Replace JWT with the token from Task 3)
+curl -H "Authorization: Bearer JWT" http://localhost:3000/protected
+
+
+# --- NOTE FOR WINDOWS POWERSHELL USERS ---
+# If the commands above give "Invalid JSON format", it is because PowerShell 
+# handles single quotes differently. You can use these native commands instead:
+
+# Task 1: 
+# $login = Invoke-RestMethod http://localhost:3000/auth/login -Method Post -Body '{"email":"test@example.com","password":"password123"}' -ContentType "application/json"
+
+# Task 2: 
+# $sess = New-Object Microsoft.PowerShell.Commands.WebRequestSession
+# Invoke-RestMethod http://localhost:3000/auth/verify-otp -Method Post -Body "{`"loginSessionId`":`"$($login.loginSessionId)`",`"otp`":`"OTP_HERE`"}" -ContentType "application/json" -WebSession $sess
